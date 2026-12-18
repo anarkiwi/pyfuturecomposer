@@ -3,7 +3,7 @@
 import pytest
 
 from pysidtracker import SidImage
-from pysidtracker.header import write_psid
+from pypsid import write_psid
 
 from pyfuturecomposer import layout, read
 from pyfuturecomposer.formats import FORMAT

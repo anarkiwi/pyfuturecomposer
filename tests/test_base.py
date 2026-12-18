@@ -1,7 +1,7 @@
 """pysidtracker base-integration tests: shared error hierarchy and parser API."""
 
 import pysidtracker
-from pysidtracker.header import write_psid
+from pypsid import write_psid
 
 from pyfuturecomposer import (
     FutureComposerError,
