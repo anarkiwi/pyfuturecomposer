@@ -4,7 +4,7 @@ import io
 
 import pytest
 
-from pysidtracker.header import write_psid
+from pypsid import write_psid
 
 from pyfuturecomposer import SidParseError, parse, read
 

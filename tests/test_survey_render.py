@@ -9,7 +9,7 @@ import pytest
 
 import pysidtracker
 from pysidtracker.cadence import cadence_info
-from pysidtracker.header import write_psid
+from pypsid import write_psid
 from pysidtracker.sidid import sidid_signatures
 
 from pyfuturecomposer import FutureComposerParseError, FutureComposerPlayer

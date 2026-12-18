@@ -11,6 +11,7 @@ a :class:`~pyfuturecomposer.player.FutureComposerPlayer`.
 
 from typing import Iterator, Union
 
+from vagrant_moses.memmap import PAL
 from pysidtracker.reglog import (  # re-exported shared register-log surface
     DEFAULT_WRITE_SPACING,
     REGLOG_HEADER,
@@ -20,7 +21,6 @@ from pysidtracker.reglog import (  # re-exported shared register-log surface
     write_reglog,
 )
 
-from pyfuturecomposer import constants
 from pyfuturecomposer.model import Song
 from pyfuturecomposer.player import FutureComposerPlayer
 
@@ -37,7 +37,7 @@ __all__ = [
 def iter_register_writes(
     source: Union[Song, bytes, FutureComposerPlayer],
     max_frames: int = 50 * 60,
-    cycles_per_frame: int = constants.PAL_CYCLES_PER_FRAME,
+    cycles_per_frame: int = PAL.cycles_per_frame,
     write_spacing: int = DEFAULT_WRITE_SPACING,
 ) -> Iterator[RegWrite]:
     """Yield :class:`RegWrite` for a Future Composer song, frame by frame.

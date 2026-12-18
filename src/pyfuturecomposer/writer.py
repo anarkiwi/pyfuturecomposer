@@ -19,7 +19,8 @@ loads directly into the editor (:func:`is_editor_native`).
 
 from pathlib import Path
 
-from pysidtracker import load_prefix, write_psid
+from pypsid import write_psid
+from pysidtracker import load_prefix
 
 from pyfuturecomposer import constants
 from pyfuturecomposer.model import Song

@@ -4,14 +4,6 @@ Addresses are those of the reference build (*We R Da Best (tune 2)*, load
 ``$1800``); :mod:`pyfuturecomposer.layout` locates them per build.
 """
 
-# SID register base and PAL frame timing from the shared register map.
-from pysidtracker import registers as _registers
-
-SID_BASE = _registers.SID_BASE
-# Pulse-width high registers carry only their low nibble (12-bit pulse).
-PW_HI_REGS = _registers.PW_HI_REGS
-PAL_CYCLES_PER_FRAME = _registers.PAL_CYCLES_PER_FRAME
-
 # Standard Future Composer entry points (the PSID header normally matches).
 DEFAULT_INIT_OFFSET = 0  # init = load
 DEFAULT_PLAY_OFFSET = 6  # play = load + 6
