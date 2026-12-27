@@ -32,10 +32,6 @@ def _image(patches, play=LOAD + 6):
     return SidImage.from_bytes(data)
 
 
-def _word(addr):
-    return addr.to_bytes(2, "little")
-
-
 def _defaulted(variant, names):
     return {n: (variant[n], str(variant.source(n))) for n in names}
 
@@ -79,12 +75,12 @@ def test_play_chain_mismatch_defaults(patches):
 
 
 def _sites_image():
-    freq = bytes.fromhex("A8B9") + _word(LOAD + 0x300) + b"\x48\xb9"
-    freq += _word(LOAD + 0x360) + bytes.fromhex("AC00009901D4")
+    freq = bytes.fromhex("A8B9") + (LOAD + 0x300).to_bytes(2, "little") + b"\x48\xb9"
+    freq += (LOAD + 0x360).to_bytes(2, "little") + bytes.fromhex("AC00009901D4")
     filt = bytes.fromhex("A9348500A9128500A600BD0000A00B")
-    wave = bytes.fromhex("290FAABD") + _word(LOAD + 0x400) + b"\x8d"
-    wave += _word(LOAD + 0x410) + bytes.fromhex("BD00008D0000BD00008D")
-    wave += _word(LOAD + 0x420)
+    wave = bytes.fromhex("290FAABD") + (LOAD + 0x400).to_bytes(2, "little") + b"\x8d"
+    wave += (LOAD + 0x410).to_bytes(2, "little") + bytes.fromhex("BD00008D0000BD00008D")
+    wave += (LOAD + 0x420).to_bytes(2, "little")
     return _image({0x100: freq, 0x140: filt, 0x180: wave})
 
 
