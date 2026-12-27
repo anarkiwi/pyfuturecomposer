@@ -29,6 +29,13 @@ jobs:
         run: black --check src/pyfuturecomposer tests scripts
       - name: pylint
         run: pylint src/pyfuturecomposer tests scripts
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - name: pysayme
+        run: pysayme check --behaviour
       - uses: anarkiwi/pysidtracker/.github/actions/cache@v0.72.0
         with:
           key: ${{ hashFiles('tests/fixtures/fc_corpus.txt', 'tests/fixtures/fc_refused.txt', 'tests/*.py') }}
@@ -36,7 +43,7 @@ jobs:
       - name: pytest + coverage (> 85%)
         # Excludes the byte-exact ``oracle`` tests (dedicated job below); those
         # need Docker.
-        run: pytest -n auto --cov=pyfuturecomposer --cov-report=term-missing --cov-fail-under=85
+        run: pytest -n auto -p no:pysayme --cov=pyfuturecomposer --cov-report=term-missing --cov-fail-under=85
 
   oracle:
     # Byte-exact comparison of the FutureComposerPlayer render against the
