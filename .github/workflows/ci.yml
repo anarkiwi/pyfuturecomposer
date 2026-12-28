@@ -84,3 +84,13 @@ jobs:
           pip install dist/*.whl
           python -c "import pyfuturecomposer; print(pyfuturecomposer.__version__)"
           pysidtracker export --help | grep -q 'prg,sid'
+
+  ci:
+    if: always()
+    needs: [test, oracle, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
