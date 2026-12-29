@@ -36,7 +36,7 @@ jobs:
           restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
       - name: pysayme
         run: pysayme check --behaviour
-      - uses: anarkiwi/pysidtracker/.github/actions/cache@v0.72.0
+      - uses: anarkiwi/pysidtracker/.github/actions/cache@v0.79.0
         with:
           key: ${{ hashFiles('tests/fixtures/fc_corpus.txt', 'tests/fixtures/fc_refused.txt', 'tests/*.py') }}
           tunes: tests tests/fixtures/fc_corpus.txt tests/fixtures/fc_refused.txt
@@ -60,7 +60,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-      - uses: anarkiwi/pysidtracker/.github/actions/cache@v0.72.0
+      - uses: anarkiwi/pysidtracker/.github/actions/cache@v0.79.0
         with:
           key: ${{ hashFiles('tests/test_oracle_hvsc.py') }}
           sidtrace: "true"
