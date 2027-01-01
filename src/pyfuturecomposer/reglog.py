@@ -11,7 +11,7 @@ a :class:`~pyfuturecomposer.player.FutureComposerPlayer`.
 
 from typing import Iterator, Union
 
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 from pysidtracker.reglog import (  # re-exported shared register-log surface
     DEFAULT_WRITE_SPACING,
     REGLOG_HEADER,
